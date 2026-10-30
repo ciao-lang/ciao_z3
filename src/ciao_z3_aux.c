@@ -88,8 +88,28 @@ Z3_lbool solver_check_assumptions(Z3_context ctx, Z3_solver s, Z3_ast assumption
 
 /* -------------------------------------------------------------------------------------- */
 
+/* The conjunction of the assertions in v (the parser returns them as a
+   vector since Z3 4.8, and their conjunction before) */
+static Z3_ast mk_and_vector(Z3_context ctx, Z3_ast_vector v) {
+  Z3_ast r;
+  Z3_ast_vector_inc_ref(ctx, v);
+  unsigned n = Z3_ast_vector_size(ctx, v);
+  if (n == 0) {
+    r = Z3_mk_true(ctx);
+  } else if (n == 1) {
+    r = Z3_ast_vector_get(ctx, v, 0);
+  } else {
+    Z3_ast *args = malloc(n * sizeof(Z3_ast));
+    for (unsigned i = 0; i < n; i++) args[i] = Z3_ast_vector_get(ctx, v, i);
+    r = Z3_mk_and(ctx, n, args);
+    free(args);
+  }
+  Z3_ast_vector_dec_ref(ctx, v);
+  return r;
+}
+
 Z3_ast parse_smtlib2_string(Z3_context ctx, char *str) {
-  return Z3_parse_smtlib2_string(ctx, str, 0, 0, 0, 0, 0, 0);
+  return mk_and_vector(ctx, Z3_parse_smtlib2_string(ctx, str, 0, 0, 0, 0, 0, 0));
 }
 
 /* -------------------------------------------------------------------------------------- */
@@ -263,7 +283,7 @@ void smt2clp(char *file, char *outFile) {
   Z3_ast clauses;
 
   ctx = mk_context();
-  clauses  = Z3_parse_smtlib2_file(ctx, file, 0, 0, 0, 0, 0, 0);
+  clauses  = mk_and_vector(ctx, Z3_parse_smtlib2_file(ctx, file, 0, 0, 0, 0, 0, 0));
 
   FILE *out;
   out = fopen(outFile, "wb");
