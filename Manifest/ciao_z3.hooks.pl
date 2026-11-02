@@ -19,7 +19,8 @@
     libdir(bin)
 ]).
 
-'$builder_hook'(prepare_build_bin) :-
+% (hook)
+prepare_build_bin :-
     auto_install(ciao_z3, z3),
     update_file_from_clauses([
         (:- extra_compiler_opts([~atom_concat('-I', ~third_party_path(includedir))])),
@@ -27,13 +28,15 @@
         (:- use_foreign_library([z3]))
       ], ~bundle_path(ciao_z3, 'src/ciao_z3_config_auto.pl'), _).
 
-'$builder_hook'(lib('src')).
+% (hook)
+lib('src').
 
 % ---------------------------------------------------------------------------
 % Run tests
 
 :- use_module(ciaobld(ciaoc_aux), [runtests_dir/3]).
 
-'$builder_hook'(test) :- !,
+% (hook)
+test :- !,
     % TODO: check output programmatically
     runtests_dir(ciao_z3, 'tests', [rtc_entry, dump_output]).
