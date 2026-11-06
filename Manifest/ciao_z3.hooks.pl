@@ -7,17 +7,17 @@
 :- use_module(ciaobld(builder_aux), [update_file_from_clauses/3]).
 
 % Z3 (third-party component, binary distribution; the libraries are in bin/)
-:- def_third_party(z3, [
-    version('5.1.0'),
-    source_url('DARWINaarch64', zip('https://github.com/Z3Prover/z3/releases/download/z3-5.1.0/z3-5.1.0-arm64-osx-13.3.zip')),
-    source_md5('DARWINaarch64', "1d9b15805d98d7c0722d74ae26a3c546"),
-    source_url('DARWINx86_64', zip('https://github.com/Z3Prover/z3/releases/download/z3-5.1.0/z3-5.1.0-x64-osx-13.3.zip')),
-    source_url('LINUXx86_64', zip('https://github.com/Z3Prover/z3/releases/download/z3-5.1.0/z3-5.1.0-x64-glibc-2.39.zip')),
-    source_md5('LINUXx86_64', "d2584a23dee2937fbc4920552dcae958"),
-    source_url('LINUXaarch64', zip('https://github.com/Z3Prover/z3/releases/download/z3-5.1.0/z3-5.1.0-arm64-glibc-2.38.zip')),
-    build_system(prebuilt),
-    libdir(bin)
-]).
+third_party(z3) {
+    version('5.1.0').
+    source_url('DARWINaarch64', zip('https://github.com/Z3Prover/z3/releases/download/z3-5.1.0/z3-5.1.0-arm64-osx-13.3.zip')).
+    source_md5('DARWINaarch64', "1d9b15805d98d7c0722d74ae26a3c546").
+    source_url('DARWINx86_64', zip('https://github.com/Z3Prover/z3/releases/download/z3-5.1.0/z3-5.1.0-x64-osx-13.3.zip')).
+    source_url('LINUXx86_64', zip('https://github.com/Z3Prover/z3/releases/download/z3-5.1.0/z3-5.1.0-x64-glibc-2.39.zip')).
+    source_md5('LINUXx86_64', "d2584a23dee2937fbc4920552dcae958").
+    source_url('LINUXaarch64', zip('https://github.com/Z3Prover/z3/releases/download/z3-5.1.0/z3-5.1.0-arm64-glibc-2.38.zip')).
+    build_system(prebuilt).
+    libdir(bin).
+}.
 
 % (hook)
 prepare_build_bin :-
