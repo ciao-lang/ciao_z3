@@ -7,7 +7,7 @@
 :- use_module(ciaobld(builder_aux), [update_file_from_clauses/3]).
 
 % Z3 (third-party component, binary distribution; the libraries are in bin/)
-third_party(z3) {
+foreign_dep(z3) {
     version('5.1.0').
     source_url('DARWINaarch64', zip('https://github.com/Z3Prover/z3/releases/download/z3-5.1.0/z3-5.1.0-arm64-osx-13.3.zip')).
     source_md5('DARWINaarch64', "1d9b15805d98d7c0722d74ae26a3c546").
