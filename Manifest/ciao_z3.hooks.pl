@@ -3,7 +3,7 @@
 :- doc(title, "Bundle Hooks for Ciao-Z3").
 
 :- use_module(library(bundle/bundle_paths), [bundle_path/3]).
-:- use_module(ciaobld(third_party_install), [auto_install/2, third_party_path/2]).
+:- use_module(ciaobld(foreign_install), [auto_install/2, third_party_path/2]).
 :- use_module(ciaobld(builder_aux), [update_file_from_clauses/3]).
 
 % Z3 (third-party component, binary distribution; the libraries are in bin/)
