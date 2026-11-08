@@ -3,7 +3,7 @@
 :- doc(title, "Bundle Hooks for Ciao-Z3").
 
 :- use_module(library(bundle/bundle_paths), [bundle_path/3]).
-:- use_module(ciaobld(foreign_install), [auto_install/2, third_party_path/2]).
+:- use_module(ciaobld(foreign_install), [third_party_path/2]).
 :- use_module(ciaobld(builder_aux), [update_file_from_clauses/3]).
 
 % Z3 (third-party component, binary distribution; the libraries are in bin/)
@@ -21,7 +21,7 @@ foreign_dep(z3) {
 
 % (hook)
 prepare_build_bin :-
-    auto_install(ciao_z3, z3),
+    % (Z3 is installed before, by the builder)
     update_file_from_clauses([
         (:- extra_compiler_opts([~atom_concat('-I', ~third_party_path(includedir))])),
         (:- use_foreign_library_dir([~third_party_path(libdir)])),
