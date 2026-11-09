@@ -34,9 +34,8 @@ lib('src').
 % ---------------------------------------------------------------------------
 % Run tests
 
-:- use_module(ciaobld(ciaoc_aux), [runtests_dir/3]).
+:- use_module(ciaobld(ciaoc_aux), [runtests_dir/2]).
 
 % (hook)
 test :- !,
-    % TODO: check output programmatically
-    runtests_dir(ciao_z3, 'tests', [rtc_entry, dump_output]).
+    runtests_dir(ciao_z3, 'tests').
