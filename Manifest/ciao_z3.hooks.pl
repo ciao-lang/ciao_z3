@@ -34,8 +34,5 @@ lib('src').
 % ---------------------------------------------------------------------------
 % Run tests
 
-:- use_module(ciaobld(ciaoc_aux), [runtests_dir/2]).
-
 % (hook)
-test :- !,
-    runtests_dir(ciao_z3, 'tests').
+test_dir('tests').
