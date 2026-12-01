@@ -88,6 +88,18 @@ Z3_lbool solver_check_assumptions(Z3_context ctx, Z3_solver s, Z3_ast assumption
 
 /* -------------------------------------------------------------------------------------- */
 
+/* Z3_bool (a C bool) results as int, for the foreign interface */
+
+int model_eval_i(Z3_context ctx, Z3_model m, Z3_ast t, int completion, Z3_ast *v) {
+  return Z3_model_eval(ctx, m, t, completion != 0, v) ? 1 : 0;
+}
+
+int is_numeral_ast_i(Z3_context ctx, Z3_ast a) {
+  return Z3_is_numeral_ast(ctx, a) ? 1 : 0;
+}
+
+/* -------------------------------------------------------------------------------------- */
+
 /* The conjunction of the assertions in v (the parser returns them as a
    vector since Z3 4.8, and their conjunction before) */
 static Z3_ast mk_and_vector(Z3_context ctx, Z3_ast_vector v) {

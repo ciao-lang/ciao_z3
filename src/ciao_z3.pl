@@ -69,7 +69,46 @@ z3_solver_check_assumptions1(Ctx, Solver, Assumption, LBool) :-
 
 :- export(z3_model_eval/6).
 :- trust pred z3_model_eval(in(Ctx), in(Model), in(X), in(ModelComplete), go(V), go(Success)) :: 
-    address * address * address * c_int * address * c_int + (returns(Success), foreign('Z3_model_eval')).
+    address * address * address * c_int * address * c_int + (returns(Success), foreign('model_eval_i')).
+
+% Reference counts of solvers and models: Z3_mk_context keeps the terms
+% for the life of the context, but not these
+:- export(z3_solver_inc_ref/2).
+:- trust pred z3_solver_inc_ref(in(Ctx), in(Solver)) ::
+    address * address + foreign('Z3_solver_inc_ref').
+
+:- export(z3_solver_dec_ref/2).
+:- trust pred z3_solver_dec_ref(in(Ctx), in(Solver)) ::
+    address * address + foreign('Z3_solver_dec_ref').
+
+:- export(z3_model_inc_ref/2).
+:- trust pred z3_model_inc_ref(in(Ctx), in(Model)) ::
+    address * address + foreign('Z3_model_inc_ref').
+
+:- export(z3_model_dec_ref/2).
+:- trust pred z3_model_dec_ref(in(Ctx), in(Model)) ::
+    address * address + foreign('Z3_model_dec_ref').
+
+:- export(z3_get_bool_value/3).
+% LBool is true, false, or undef (not a boolean value)
+z3_get_bool_value(Ctx, T, LBool) :-
+    z3_get_bool_value_(Ctx, T, LBool0),
+    z3_lbool(LBool0, LBool).
+
+:- trust pred z3_get_bool_value_(in(Ctx), in(T), go(LBool)) ::
+    address * address * c_int + (foreign('Z3_get_bool_value'), returns(LBool)).
+
+:- export(z3_is_numeral_ast/2).
+z3_is_numeral_ast(Ctx, T) :-
+    z3_is_numeral_ast_(Ctx, T, 1).
+
+:- trust pred z3_is_numeral_ast_(in(Ctx), in(T), go(B)) ::
+    address * address * c_int + (foreign('is_numeral_ast_i'), returns(B)).
+
+:- export(z3_get_numeral_string/3).
+% String: e.g., "3", "-3" or "3/4"
+:- trust pred z3_get_numeral_string(in(Ctx), in(T), go(String)) ::
+    address * address * string + (foreign('Z3_get_numeral_string'), do_not_free(String), returns(String)).
 
 :- export(z3_declare_real/2).
 z3_declare_real(Ctx, Name) :-
@@ -126,6 +165,7 @@ name_to_atomic(Name, K) :-
     address * string * address + (foreign('Z3_mk_string_symbol'), returns(Symbol)).
 
 mk_symbol(Ctx, X, Symbol) :- int(X), !, z3_mk_int_symbol(Ctx, X, Symbol).
+mk_symbol(Ctx, X, Symbol) :- atom(X), !, atom_codes(X, S), z3_mk_string_symbol(Ctx, S, Symbol).
 mk_symbol(Ctx, X, Symbol) :- z3_mk_string_symbol(Ctx, X, Symbol).
 
 :- trust pred z3_mk_const(in(Ctx), in(Symbol), in(Sort), go(T)) ::
